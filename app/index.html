@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="manager-token" content="__TOKEN__"><title>مدیریت پروایدرهای OpenCode</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body><main>
+<header><div><span class="eyebrow" dir="ltr">OPENCODE · PROVIDERS</span><h1>پروایدرهای خودت را اضافه کن</h1><p>سرویس دلخواهت را متصل کن و مدل‌هایش را در OpenCode استفاده کن.</p></div><span class="badge">روی همین دستگاه</span></header>
+<div id="notice" role="status" hidden></div>
+<div class="layout"><section class="card sidebar"><div class="section-title"><h2>پروایدرهای سفارشی</h2><button id="refresh" class="quiet" type="button">تازه‌سازی</button></div><div id="providers"></div><button id="new" class="secondary wide" type="button">+ پروایدر جدید</button><p class="muted">پروایدرهای ذخیره‌شده در تنظیمات سراسری OpenCode نمایش داده می‌شوند.</p></section>
+<section class="card"><div class="section-title"><h2 id="form-title">افزودن پروایدر</h2><span class="step">اتصال و مدل‌ها</span></div>
+<form id="provider-form">
+<div class="two"><label>نام نمایشی<input id="name" placeholder="مثلاً سرویس شخصی" maxlength="160" autocomplete="off"></label><label>شناسهٔ یکتا<input id="provider-id" dir="ltr" placeholder="my-provider" pattern="[a-zA-Z0-9][a-zA-Z0-9_.\-]{0,79}" required autocomplete="off"><small>حروف انگلیسی، عدد، نقطه، خط تیره یا زیرخط</small></label></div>
+<label>نوع API<select id="protocol"><option value="chat">OpenAI compatible · Chat Completions</option><option value="responses">OpenAI compatible · Responses</option><option value="anthropic">Anthropic compatible · Messages</option></select></label>
+<label>Base URL<input id="url" type="url" dir="ltr" placeholder="https://api.example.com/v1" required autocomplete="off"><small>آدرس پایهٔ API را وارد کن؛ مسیرهایی مثل ‎/chat/completions را اضافه نکن.</small></label>
+<label>کلید API <span class="optional">اختیاری برای سرویس‌های بدون احراز هویت</span><div class="key-row"><input id="key" type="password" dir="ltr" placeholder="sk-…" autocomplete="new-password"><button id="show-key" type="button" class="quiet">نمایش</button></div><small id="key-hint">کلید فقط روی همین دستگاه ذخیره می‌شود و دوباره در فرم نمایش داده نمی‌شود.</small></label>
+<label id="clear-key-row" class="check" hidden><input id="clear-key" type="checkbox">کلید ذخیره‌شده را پاک کن (سرویس بدون کلید)</label>
+<div class="section-title model-title"><label for="models">شناسهٔ مدل‌ها</label><button id="fetch-models" type="button" class="secondary">دریافت از سرویس</button></div>
+<textarea id="models" dir="ltr" rows="5" placeholder="model-one&#10;model-two" required spellcheck="false"></textarea><small>هر مدل در یک خط. دریافت فهرست، کلید را به Base URL بالا ارسال می‌کند. اگر سرویس ‎/models ندارد، دستی وارد کن.</small>
+<label class="check"><input id="default" type="checkbox">مدل اول را به‌عنوان پیش‌فرض OpenCode انتخاب کن</label>
+<div class="footer"><button id="save" type="submit" class="primary">ذخیره و اعمال در OpenCode</button><span id="working" aria-live="polite"></span></div>
+</form></section></div>
+<footer><p>قبل از هر ذخیره، نسخهٔ پشتیبان ساخته می‌شود. دسترسی فایل تنظیمات فقط برای کاربر فعلی است.</p><p id="config-path" dir="ltr"></p></footer>
+</main></body></html>
